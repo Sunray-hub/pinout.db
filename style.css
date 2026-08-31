@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+body{
+  --line: rgba(164, 196, 191, 0.12);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-color: #0c1512;
+}
+body { font-family: 'Space Grotesk', sans-serif; }
+.mono { font-family: 'JetBrains Mono', monospace; }
