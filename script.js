@@ -86,7 +86,7 @@ const wiringGuide = [
 function renderSpecs() {
   const container = document.getElementById('specs-grid');
   container.innerHTML = specs.map(spec => `
-    <div class="bg-slate-900/50 border border-${spec.color}-500/30 rounded-lg p-6 backdrop-blur hover:border-${spec.color}-500/60 transition">
+    <div class="bg-slate-900/50 border border-${spec.color}-500/30 p-6 backdrop-blur hover:border-${spec.color}-500/60 transition">
       <p class="text-${spec.color}-400 font-mono text-sm mb-2">${spec.label}</p>
       <p class="text-2xl font-bold">${spec.value}</p>
     </div>
@@ -96,9 +96,9 @@ function renderSpecs() {
 function renderPins() {
   const container = document.getElementById('pin-details');
   container.innerHTML = pins.map(pin => `
-    <div class="bg-${pin.color}-950/40 border border-${pin.color}-500/40 rounded-lg p-6 backdrop-blur-sm hover:border-${pin.color}-500/70 transition">
+    <div class="bg-${pin.color}-950/40 border border-${pin.color}-500/40 p-6 backdrop-blur-sm hover:border-${pin.color}-500/70 transition">
       <div class="flex items-start gap-4">
-        <div class="w-10 h-10 bg-${pin.color}-500/20 rounded flex items-center justify-center">
+        <div class="w-10 h-10 bg-${pin.color}-500/20 flex items-center justify-center">
           <span class="text-${pin.color}-400 font-bold">${pin.num}</span>
         </div>
         <div>
@@ -113,7 +113,7 @@ function renderPins() {
 function renderComparison() {
   const container = document.getElementById('comparison-grid');
   container.innerHTML = sensors.map(sensor => `
-    <div class="group bg-gradient-to-br ${sensor.gradientFrom} ${sensor.gradientTo} border ${sensor.borderColor} rounded-xl overflow-hidden ${sensor.hoverBorder} transition">
+    <div class="group bg-gradient-to-br ${sensor.gradientFrom} ${sensor.gradientTo} border ${sensor.borderColor} overflow-hidden ${sensor.hoverBorder} transition">
       <div class="h-1 bg-gradient-to-r ${sensor.headerGradient}"></div>
       <div class="p-8">
         <h3 class="text-2xl font-bold text-${sensor.textColor}-300 mb-6 font-mono">${sensor.name}</h3>
@@ -136,7 +136,7 @@ function renderComparison() {
 function renderWiring() {
   const container = document.getElementById('wiring-guide');
   container.innerHTML = wiringGuide.map(item => `
-    <div class="bg-slate-950/50 rounded-lg p-6 border-l-4 border-${item.color}-500">
+    <div class="bg-slate-950/50 p-6 border-l-4 border-${item.color}-500">
       <div class="font-mono text-${item.color}-400 font-bold mb-3">${item.name}</div>
       <p class="text-gray-300 text-sm">${item.description}</p>
     </div>
