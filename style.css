@@ -10,3 +10,124 @@ body{
 }
 body { font-family: 'Space Grotesk', sans-serif; }
 .mono { font-family: 'JetBrains Mono', monospace; }
+
+#modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.module-card {
+  position: relative;
+  display: flex;
+  min-height: 11rem;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 1.5rem;
+  border: 1px solid rgba(94, 234, 212, 0.2);
+  background: linear-gradient(145deg, rgba(25, 57, 49, 0.95), rgba(14, 28, 24, 0.98));
+  color: #ecfdf5;
+  text-decoration: none;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.module-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: #5eead4;
+  content: "";
+}
+
+.module-card:hover,
+.module-card:focus-visible {
+  border-color: rgba(94, 234, 212, 0.75);
+  outline: none;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.module-card__type {
+  margin-bottom: 1.5rem;
+  color: #5eead4;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.module-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+}
+
+.module-card p {
+  margin: 0;
+  color: #a7c5bc;
+  font-size: 0.95rem;
+}
+
+.module-card__arrow {
+  margin-top: auto;
+  align-self: flex-end;
+  color: #5eead4;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  #modules {
+    padding: 1rem 1rem 3rem;
+  }
+}
+
+@layer components {
+  .gotchas-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid rgba(250, 204, 21, 0.35);
+  }
+
+  .gotcha-card {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1rem;
+    align-items: start;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(250, 204, 21, 0.2);
+    color: #fef08a;
+  }
+
+  .gotcha-mark {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 2px solid #facc15;
+  background: #facc15;
+  color: #27210a;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 3px 3px 0 #8b7410;
+  }
+
+  .gotcha-card p {
+  margin: 0;
+  color: #fef08a;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  }
+
+  .gotcha-card p span {
+  display: block;
+  margin: 0.3rem 0;
+  color: #a8a05a;
+  font-size: 0.75rem;
+  }
+}

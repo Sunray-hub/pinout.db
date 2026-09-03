@@ -10,15 +10,11 @@
 </head>
 <body class="bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-gray-100">
     <!-- Header -->
-    <div class="sticky top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b] border-b border-blue-500/20 backdrop-blur-sm">
-      <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-         
-          <h1 class="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">pinout.db</h1>
-        </div>
-        <span class="text-xs font-mono text-blue-400/60">v1.0</span>
-      </div>
-    </div>
+    <header class="mb-8 bg-[#2b453c] px-6 py-4 text-teal-100 flex items-center justify-between gap-4">
+      <h1 class="text-xl font-bold"><a href="/">pinout.db <- Click to return home!</a></h1>
+      
+      
+    </header>
 
     <main class="max-w-7xl mx-auto px-6 py-16">
       <!-- Hero Section -->
@@ -110,12 +106,44 @@
         </div>
       </section>
 
+
+      <section class="mb-20">
+        <h2 class="text-3xl font-bold mb-2 text-cyan-300">GOTCHAS</h2>
+        <div class="h-1 w-16 bg-gradient-to-r from-cyan-500 to-blue-600 mb-8"></div>
+
+        <div class="gotchas-panel">
+          <article class="gotcha-card">
+            <span class="gotcha-mark" aria-hidden="true">!</span>
+            <p>Check the pinout <span aria-hidden="true">/</span> Don't assume every module has the same pin order.</p>
+          </article>
+          <article class="gotcha-card">
+            <span class="gotcha-mark" aria-hidden="true">!</span>
+            <p>DATA needs a pull-up resistor <span aria-hidden="true">/</span> Usually 4.7kΩ–10kΩ from DATA to VCC; many modules already include one.</p>
+          </article>
+          <article class="gotcha-card">
+            <span class="gotcha-mark" aria-hidden="true">!</span>
+            <p>Check VCC voltage <span aria-hidden="true">/</span> Make sure the sensor/module is compatible with your microcontroller's voltage.</p>
+          </article>
+          <article class="gotcha-card">
+            <span class="gotcha-mark" aria-hidden="true">!</span>
+            <p>Connect GND properly <span aria-hidden="true">/</span> The sensor and microcontroller must share a common ground.</p>
+          </article>
+          <article class="gotcha-card">
+            <span class="gotcha-mark" aria-hidden="true">!</span>
+            <p>Keep the DATA wire short <span aria-hidden="true">/</span> Long wires can cause unreliable readings, especially around motors or other electrical noise.</p>
+          </article>
+
+          <div id="gotchas" class="grid md:grid-cols-3 gap-6"></div>
+        </div>
+      </section>
+
       <!-- Footer -->
       <footer class="border-t border-blue-500/10 pt-8 pb-4 text-center text-gray-500 text-sm font-mono">
         <p>pinout.db © 2026 | Hardware Reference Database</p>
       </footer>
     </main>
 
-    <script src="script.js"></script>
+    <Script src="script.js"></Script>
+<Script src="pins.js"></Script>
 </body>
 </html>

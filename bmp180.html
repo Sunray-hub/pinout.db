@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pinout.db</title>
+    <link rel="stylesheet" href="output.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-gray-100">
+    <!-- Header -->
+    <header class="mb-8 bg-[#2b453c] px-6 py-4 text-teal-100 flex items-center justify-between gap-4">
+      <h1 class="text-xl font-bold"><a href="/">pinout.db <- Click to return home!</a></h1>
+      
+      
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-16">
+      <!-- Hero Section -->
+      <section class="mb-20">
+        <div class="text-center mb-12">
+          <h1 class="text-5xl md:text-6xl font-black mb-4 bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-500 bg-clip-text text-transparent">BMP180</h1>
+          <p class="text-lg text-gray-300 font-light">Digital Barometric Pressure Sensor Specifications</p>
+          <div class="h-1 w-24 bg-gradient-to-r from-cyan-500 to-blue-600 mx-auto mt-6"></div>
+        </div>
+
+        <!-- Specs Grid -->
+        <div id="specs-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12"></div>
+      </section>
+
+      <!-- Pinout Section -->
+      <section class="mb-20">
+        <h2 class="text-3xl font-bold mb-2 text-cyan-300">Pinout Diagram</h2>
+        <div class="h-1 w-16 bg-gradient-to-r from-cyan-500 to-blue-600 mb-8"></div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <!-- Diagram -->
+          <div class="bg-slate-900/50 border border-blue-500/20 p-8 backdrop-blur-sm">
+            <svg width="100%" height="300" viewBox="0 0 350 220" class="drop-shadow-lg">
+              <defs>
+                <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                  <feMerge>
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              
+              <!-- Sensor body with glow -->
+              <rect x="110" y="30" width="120" height="165" stroke="#06b6d4" stroke-width="3" fill="none" rx="8" filter="url(#glow)" />
+              <rect x="110" y="30" width="120" height="165" stroke="#06b6d4" stroke-width="1" fill="#0c4a6e" opacity="0.2" rx="8" />
+              <text x="170" y="115" text-anchor="middle" font-size="16" font-weight="bold" fill="#06b6d4" font-family="JetBrains Mono">BMP180</text>
+
+              <!-- VCC pin -->
+              <line x1="40" y1="50" x2="110" y2="50" stroke="#10b981" stroke-width="3" />
+              <circle cx="110" cy="50" r="5" fill="#10b981" filter="url(#glow)" />
+              <circle cx="40" cy="50" r="6" fill="#10b981" opacity="0.3" />
+              <text x="30" y="56" text-anchor="end" font-size="13" fill="#10b981" font-weight="bold" font-family="JetBrains Mono">VCC</text>
+
+              <!-- GND pin -->
+              <line x1="40" y1="95" x2="110" y2="95" stroke="#ef4444" stroke-width="3" />
+              <circle cx="110" cy="95" r="5" fill="#ef4444" filter="url(#glow)" />
+              <circle cx="40" cy="95" r="6" fill="#ef4444" opacity="0.3" />
+              <text x="30" y="101" text-anchor="end" font-size="13" fill="#ef4444" font-weight="bold" font-family="JetBrains Mono">GND</text>
+
+              <!-- SCL pin -->
+              <line x1="40" y1="140" x2="110" y2="140" stroke="#3b82f6" stroke-width="3" />
+              <circle cx="110" cy="140" r="5" fill="#3b82f6" filter="url(#glow)" />
+              <circle cx="40" cy="140" r="6" fill="#3b82f6" opacity="0.3" />
+              <text x="30" y="146" text-anchor="end" font-size="13" fill="#3b82f6" font-weight="bold" font-family="JetBrains Mono">SCL</text>
+
+              <!-- SDA pin -->
+              <line x1="40" y1="185" x2="110" y2="185" stroke="#a855f7" stroke-width="3" />
+              <circle cx="110" cy="185" r="5" fill="#a855f7" filter="url(#glow)" />
+              <circle cx="40" cy="185" r="6" fill="#a855f7" opacity="0.3" />
+              <text x="30" y="191" text-anchor="end" font-size="13" fill="#a855f7" font-weight="bold" font-family="JetBrains Mono">SDA</text>
+
+              <!-- Right side labels -->
+              <line x1="230" y1="50" x2="300" y2="50" stroke="#10b981" stroke-width="2" stroke-dasharray="4" />
+              <text x="310" y="56" font-size="12" fill="#86efac" font-family="JetBrains Mono">+1.8V ~ +3.6V</text>
+
+              <line x1="230" y1="95" x2="300" y2="95" stroke="#ef4444" stroke-width="2" stroke-dasharray="4" />
+              <text x="310" y="101" font-size="12" fill="#fca5a5" font-family="JetBrains Mono">Ground</text>
+
+              <line x1="230" y1="140" x2="300" y2="140" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4" />
+              <text x="310" y="146" font-size="12" fill="#93c5fd" font-family="JetBrains Mono">I2C Clock</text>
+
+              <line x1="230" y1="185" x2="300" y2="185" stroke="#a855f7" stroke-width="2" stroke-dasharray="4" />
+              <text x="310" y="191" font-size="12" fill="#d8b4fe" font-family="JetBrains Mono">I2C Data</text>
+            </svg>
+          </div>
+
+          <!-- Pin Details -->
+          <div id="pin-details" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- Comparison Section -->
+      <section class="mb-20">
+        <h2 class="text-3xl font-bold mb-2 text-cyan-300">Sensor Comparison</h2>
+        <div class="h-1 w-16 bg-gradient-to-r from-cyan-500 to-blue-600 mb-8"></div>
+
+        <div id="comparison-grid" class="grid md:grid-cols-2 gap-6"></div>
+      </section>
+
+      <!-- Wiring Section -->
+      <section class="mb-20">
+        <h2 class="text-3xl font-bold mb-2 text-cyan-300">Wiring Guide</h2>
+        <div class="h-1 w-16 bg-gradient-to-r from-cyan-500 to-blue-600 mb-8"></div>
+
+        <div class="bg-gradient-to-r from-slate-900/50 to-blue-950/50 border border-blue-500/20 p-8 backdrop-blur-sm">
+          <div id="wiring-guide" class="grid md:grid-cols-3 gap-6"></div>
+        </div>
+      </section>
+
+
+      <section class="mb-20">
+        <h2 class="text-3xl font-bold mb-2 text-cyan-300">GOTCHAS</h2>
+        <div class="h-1 w-16 bg-gradient-to-r from-cyan-500 to-blue-600 mb-8"></div>
+
+        <div class="gotchas-panel">
+          <article class="gotcha-card">
+            <span class="gotcha-mark" aria-hidden="true">!</span>
+            <p>Check the pinout <span aria-hidden="true">/</span> Don't assume every module has the same pin order.</p>
+          </article>
+          <article class="gotcha-card">
+            <span class="gotcha-mark" aria-hidden="true">!</span>
+            <p>DATA needs a pull-up resistor <span aria-hidden="true">/</span> Usually 4.7kΩ–10kΩ from DATA to VCC; many modules already include one.</p>
+          </article>
+          <article class="gotcha-card">
+            <span class="gotcha-mark" aria-hidden="true">!</span>
+            <p>Check VCC voltage <span aria-hidden="true">/</span> Make sure the sensor/module is compatible with your microcontroller's voltage.</p>
+          </article>
+          <article class="gotcha-card">
+            <span class="gotcha-mark" aria-hidden="true">!</span>
+            <p>Connect GND properly <span aria-hidden="true">/</span> The sensor and microcontroller must share a common ground.</p>
+          </article>
+          <article class="gotcha-card">
+            <span class="gotcha-mark" aria-hidden="true">!</span>
+            <p>Keep the DATA wire short <span aria-hidden="true">/</span> Long wires can cause unreliable readings, especially around motors or other electrical noise.</p>
+          </article>
+
+          <div id="gotchas" class="grid md:grid-cols-3 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="border-t border-blue-500/10 pt-8 pb-4 text-center text-gray-500 text-sm font-mono">
+        <p>pinout.db © 2026 | Hardware Reference Database</p>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="pins.js"></script>
+</body>
+</html>
